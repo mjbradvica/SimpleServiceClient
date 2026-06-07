@@ -240,5 +240,216 @@ namespace SimpleServiceClient.Tests
 
             await Assert.ThrowsAsync<ArgumentException>(async () => await _serviceClient.DefaultValueGet(new TestResponse()));
         }
+
+        /// <summary>
+        /// Non-success POST message returns default value.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteNullablePostNonSuccessCodeReturnsDefault()
+        {
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), CancellationToken.None))
+                .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.BadRequest));
+
+            string? result = await _serviceClient.NullablePost<string>();
+
+            Assert.IsNull(result);
+        }
+
+        /// <summary>
+        /// Success code returns the expected result.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteNullablePostSuccessCodeReturnsCorrectValue()
+        {
+            var expected = new TestResponse
+            {
+                Name = "Hello!",
+            };
+
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ReturnsAsync(new HttpResponseMessage
+                {
+                    Content = JsonContent.Create(expected),
+                    StatusCode = HttpStatusCode.OK,
+                });
+
+            var result = await _serviceClient.NullablePost<TestResponse>();
+
+            Assert.AreEqual(expected.Name, result?.Name);
+        }
+
+        /// <summary>
+        /// On Exception, returns the default value.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteNullablePostOnExceptionIsCaught()
+        {
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ThrowsAsync(new ArgumentException());
+
+            var result = await _serviceClient.NullablePost<TestResponse>();
+
+            Assert.IsNull(result);
+        }
+
+        /// <summary>
+        /// Exception is thrown when flag is enabled.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteNullablePostThrowsOnCommand()
+        {
+            _serviceClient = new TestServiceClient(_serviceManager.Object, _logger.Object, true);
+
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ThrowsAsync(new ArgumentException());
+
+            await Assert.ThrowsAsync<ArgumentException>(async () => await _serviceClient.NullablePost<TestResponse>());
+        }
+
+        /// <summary>
+        /// Non-success POST message returns new default value.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteNewPostNonSuccessCodeReturnsDefault()
+        {
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), CancellationToken.None))
+                .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.BadRequest));
+
+            var result = await _serviceClient.NewDefaultPost<TestResponse>();
+
+            Assert.AreEqual(string.Empty, result.Name);
+        }
+
+        /// <summary>
+        /// Success code returns the expected result.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteNewPostSuccessCodeReturnsCorrectValue()
+        {
+            var expected = new TestResponse
+            {
+                Name = "Hello!",
+            };
+
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ReturnsAsync(new HttpResponseMessage
+                {
+                    Content = JsonContent.Create(expected),
+                    StatusCode = HttpStatusCode.OK,
+                });
+
+            var result = await _serviceClient.NewDefaultPost<TestResponse>();
+
+            Assert.AreEqual(expected.Name, result?.Name);
+        }
+
+        /// <summary>
+        /// On Exception, returns the default new value.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteNewPostOnExceptionIsCaught()
+        {
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ThrowsAsync(new ArgumentException());
+
+            var result = await _serviceClient.NewDefaultPost<TestResponse>();
+
+            Assert.AreEqual(string.Empty, result.Name);
+        }
+
+        /// <summary>
+        /// Exception is thrown when flag is enabled.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteNewPostThrowsOnCommand()
+        {
+            _serviceClient = new TestServiceClient(_serviceManager.Object, _logger.Object, true);
+
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ThrowsAsync(new ArgumentException());
+
+            await Assert.ThrowsAsync<ArgumentException>(async () => await _serviceClient.NewDefaultPost<TestResponse>());
+        }
+
+        /// <summary>
+        /// Non-success POST message returns supplied default value.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteDefaultPostNonSuccessCodeReturnsDefault()
+        {
+            var expected = new TestResponse();
+
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), CancellationToken.None))
+                .ReturnsAsync(new HttpResponseMessage(HttpStatusCode.BadRequest));
+
+            var result = await _serviceClient.DefaultValuePost(expected);
+
+            Assert.AreEqual(expected, result);
+        }
+
+        /// <summary>
+        /// Success code returns the expected result.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteDefaultPostSuccessCodeReturnsCorrectValue()
+        {
+            var expected = new TestResponse
+            {
+                Name = "Hello!",
+            };
+
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ReturnsAsync(new HttpResponseMessage
+                {
+                    Content = JsonContent.Create(expected),
+                    StatusCode = HttpStatusCode.OK,
+                });
+
+            var result = await _serviceClient.DefaultValuePost(new TestResponse());
+
+            Assert.AreEqual(expected.Name, result.Name);
+        }
+
+        /// <summary>
+        /// On Exception, returns the supplied default value.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteDefaultPostOnExceptionIsCaught()
+        {
+            var expected = new TestResponse();
+
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ThrowsAsync(new ArgumentException());
+
+            var result = await _serviceClient.DefaultValuePost(expected);
+
+            Assert.AreEqual(expected, result);
+        }
+
+        /// <summary>
+        /// Exception is thrown when flag is enabled.
+        /// </summary>
+        /// <returns>A <see cref="Task"/> representing the asynchronous unit test.</returns>
+        [TestMethod]
+        public async Task ExecuteDefaultPostThrowsOnCommand()
+        {
+            _serviceClient = new TestServiceClient(_serviceManager.Object, _logger.Object, true);
+
+            _serviceManager.Setup(manager => manager.PostAsJsonAsync(It.IsAny<Uri>(), It.IsAny<TestContent>(), CancellationToken.None))
+                .ThrowsAsync(new ArgumentException());
+
+            await Assert.ThrowsAsync<ArgumentException>(async () => await _serviceClient.DefaultValuePost(new TestResponse()));
+        }
     }
 }

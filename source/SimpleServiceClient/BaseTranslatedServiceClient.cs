@@ -49,7 +49,7 @@ namespace SimpleServiceClient
         /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
         /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
         /// <returns>A <see cref="Task{TResult}"/> representing the result of the asynchronous operation.</returns>
-        protected async Task<TResponse?> ExecuteNullableGet<TResult, TResponse>(Uri uri, CancellationToken cancellationToken = default)
+        protected async Task<TResponse?> ExecuteNullableTranslatedGet<TResult, TResponse>(Uri uri, CancellationToken cancellationToken = default)
         {
             var result = await ExecuteNullableGet<TResult?>(uri, cancellationToken);
 
@@ -88,6 +88,15 @@ namespace SimpleServiceClient
             var result = await ExecuteGet(uri, defaultResponse, cancellationToken);
 
             return _translator.Translate<TResult, TResponse>(result);
+        }
+
+        protected async Task<TResponse?> ExecuteNullableTranslatedPost<TContent, TResult, TResponse>(Uri uri, TContent content, CancellationToken cancellationToken = default)
+        {
+            var result = await ExecuteNullablePost<TContent, TResult>(uri, content, cancellationToken);
+
+            return result == null
+                ? default
+                : _translator.Translate<TResult, TResponse>(result);
         }
     }
 }

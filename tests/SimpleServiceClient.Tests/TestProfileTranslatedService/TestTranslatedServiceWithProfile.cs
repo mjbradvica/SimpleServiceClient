@@ -28,7 +28,7 @@ namespace SimpleServiceClient.Tests.TestProfileTranslatedService
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task<string?> TestNullableGet()
         {
-            return await ExecuteNullableGet<string?, string?>(new Uri("https://www.test.com"), CancellationToken.None);
+            return await ExecuteNullableTranslatedGet<string?, string?>(new Uri("https://www.test.com"), CancellationToken.None);
         }
 
         /// <summary>
