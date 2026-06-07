@@ -37,7 +37,7 @@ namespace SimpleServiceClient.Tests.TestProfileTranslatedService
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task<TestNewResponse> TestNewGet()
         {
-            return await ExecuteGet<TestNewResponse, TestNewResponse>(new Uri("https://www.test.com"), CancellationToken.None);
+            return await ExecuteTranslatedGet<TestNewResponse, TestNewResponse>(new Uri("https://www.test.com"), CancellationToken.None);
         }
 
         /// <summary>
@@ -46,7 +46,7 @@ namespace SimpleServiceClient.Tests.TestProfileTranslatedService
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         public async Task<TestNewResponse> TestDefaultResponseGet()
         {
-            return await ExecuteGet<TestNewResponse, TestNewResponse>(new Uri("https://www.test.com"), new TestNewResponse(), CancellationToken.None);
+            return await ExecuteTranslatedGet<TestNewResponse, TestNewResponse>(new Uri("https://www.test.com"), new TestNewResponse(), CancellationToken.None);
         }
     }
 }
