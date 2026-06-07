@@ -90,6 +90,16 @@ namespace SimpleServiceClient
             return _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a POST request and returns a nullable translated response.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object POST to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse?> ExecuteNullableTranslatedPost<TContent, TResult, TResponse>(Uri uri, TContent content, CancellationToken cancellationToken = default)
         {
             var result = await ExecuteNullablePost<TContent, TResult>(uri, content, cancellationToken);
@@ -99,6 +109,16 @@ namespace SimpleServiceClient
                 : _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a POST request and returns a translated response, or a default new value if the result is null.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object POST to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse> ExecuteTranslatedPost<TContent, TResult, TResponse>(Uri uri, TContent content, CancellationToken cancellationToken = default)
             where TResult : new()
         {
@@ -107,6 +127,17 @@ namespace SimpleServiceClient
             return _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a POST request and returns a translated response, or the supplied default value if the result is null.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object POST to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="defaultResult">A default value to return if the result fails or is null.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse> ExecuteTranslatedPost<TContent, TResult, TResponse>(Uri uri, TContent content, TResult defaultResult, CancellationToken cancellationToken = default)
         {
             var result = await ExecutePost(uri, content, defaultResult, cancellationToken);
@@ -114,6 +145,16 @@ namespace SimpleServiceClient
             return _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a PUT request and returns a nullable translated value.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object PUT to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse?> ExecuteNullableTranslatedPut<TContent, TResult, TResponse>(Uri uri, TContent content, CancellationToken cancellationToken = default)
         {
             var result = await ExecuteNullablePut<TContent, TResult>(uri, content, cancellationToken);
@@ -123,6 +164,16 @@ namespace SimpleServiceClient
                 : _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a PUT request and returns a translated value, or default new value.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object PUT to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse> ExecuteTranslatedPut<TContent, TResult, TResponse>(Uri uri, TContent content, CancellationToken cancellationToken = default)
             where TResult : new()
         {
@@ -131,6 +182,17 @@ namespace SimpleServiceClient
             return _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a PUT request and returns a translated value, or supplied default value.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object PUT to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="defaultResult">A default value to return if the result fails or is null.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse> ExecuteTranslatedPut<TContent, TResult, TResponse>(Uri uri, TContent content, TResult defaultResult, CancellationToken cancellationToken = default)
         {
             var result = await ExecutePut(uri, content, defaultResult, cancellationToken);
@@ -138,6 +200,16 @@ namespace SimpleServiceClient
             return _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a PATCH request and returns a nullable translated value.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object PATCH to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse?> ExecuteNullableTranslatedPatch<TContent, TResult, TResponse>(Uri uri, TContent content, CancellationToken cancellationToken = default)
         {
             var result = await ExecuteNullablePatch<TContent, TResult>(uri, content, cancellationToken);
@@ -147,6 +219,16 @@ namespace SimpleServiceClient
                 : _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a PATCH request and returns a translated result, or default new value.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object PATCH to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse> ExecuteTranslatedPatch<TContent, TResult, TResponse>(Uri uri, TContent content, CancellationToken cancellationToken = default)
             where TResult : new()
         {
@@ -155,6 +237,17 @@ namespace SimpleServiceClient
             return _translator.Translate<TResult, TResponse>(result);
         }
 
+        /// <summary>
+        /// Performs a PATCH request and returns a translated result, or a supplied default value.
+        /// </summary>
+        /// <typeparam name="TContent">The type of the object PATCH to the client.</typeparam>
+        /// <typeparam name="TResult">The type of the result from the client.</typeparam>
+        /// <typeparam name="TResponse">The type of the translated value.</typeparam>
+        /// <param name="uri">The <see cref="Uri"/> to execute the request against.</param>
+        /// <param name="content">The value being sent to the client.</param>
+        /// <param name="defaultResult">A default value to return if the result fails or is null.</param>
+        /// <param name="cancellationToken">A <see cref="CancellationToken"/>.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
         protected async Task<TResponse> ExecuteTranslatedPatch<TContent, TResult, TResponse>(Uri uri, TContent content, TResult defaultResult, CancellationToken cancellationToken = default)
         {
             var result = await ExecutePatch(uri, content, defaultResult, cancellationToken);

@@ -86,5 +86,101 @@ namespace SimpleServiceClient.Tests.TestService
         {
             return await ExecutePost(Uri, new TestContent(), defaultValue, CancellationToken.None);
         }
+
+        /// <summary>
+        /// Test PUT with a nullable result.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task<T?> NullablePut<T>()
+        {
+            return await ExecuteNullablePut<TestContent, T>(Uri, new TestContent(), CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Test PUT with a default new value.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <returns>A <see cref="Task{TResult}"/> representing the result of the asynchronous operation.</returns>
+        public async Task<T> NewDefaultPut<T>()
+            where T : new()
+        {
+            return await ExecutePut<TestContent, T>(Uri, new TestContent(), CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Test PUT with a default response.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <param name="defaultValue">The value to return if the result is null.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task<T> DefaultValuePut<T>(T defaultValue)
+        {
+            return await ExecutePut(Uri, new TestContent(), defaultValue, CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Test PATCH with a nullable default.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task<T?> NullablePatch<T>()
+        {
+            return await ExecuteNullablePatch<TestContent, T>(Uri, new TestContent(), CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Test PATCH with default new value.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task<T> NewDefaultPatch<T>()
+            where T : new()
+        {
+            return await ExecutePatch<TestContent, T>(Uri, new TestContent(), CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Test PATCH with supplied default value.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <param name="defaultValue">The default value to return when the result is null.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task<T> DefaultValuePatch<T>(T defaultValue)
+        {
+            return await ExecutePatch(Uri, new TestContent(), defaultValue, CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Test nullable DELETE.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task<T?> NullableDelete<T>()
+        {
+            return await ExecuteNullableDelete<T>(Uri, CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Test default new DELETE.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task<T> NewDefaultDelete<T>()
+            where T : new()
+        {
+            return await ExecuteDelete<T>(Uri, CancellationToken.None);
+        }
+
+        /// <summary>
+        /// Test default value DELETE.
+        /// </summary>
+        /// <typeparam name="T">The type of the response.</typeparam>
+        /// <param name="defaultValue">The default value to return when the result is null.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public async Task<T> DefaultValueDelete<T>(T defaultValue)
+        {
+            return await ExecuteDelete(Uri, defaultValue, CancellationToken.None);
+        }
     }
 }
